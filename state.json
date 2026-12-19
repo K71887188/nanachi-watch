@@ -38,9 +38,9 @@
     }
   ],
   "releases": {
-    "Aenvo/MuseLink": "v0.7.0",
+    "Aenvo/MuseLink": "v0.7.1",
     "adbar/trafilatura": "v2.4.0",
-    "mvanhorn/last30days-skill": "v4.10.0",
+    "mvanhorn/last30days-skill": "v5.0.1",
     "obsidianmd/obsidian-releases": "v1.15.1"
   },
   "stocks": {
