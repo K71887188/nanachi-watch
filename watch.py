@@ -27,9 +27,25 @@ RELEASE_REPOS = [
     "Aenvo/MuseLink",                 # MuseLink
     "mvanhorn/last30days-skill",      # last30days
 ]
-STOCKS = {"4023.T": "クレハ", "4503.T": "アステラス製薬", "1605.T": "INPEX"}
+# All individual holdings shared by ぴよ on 2026-12-21
+# (canonical list: ~/workspace/finance/holdings-2026-12-21.md on the VM).
+STOCKS = {
+    "4023.T": "クレハ", "1605.T": "INPEX", "4503.T": "アステラス製薬",
+    "7762.T": "シチズン時計", "7272.T": "ヤマハ発動機",
+    "8411.T": "みずほフィナンシャルG", "2914.T": "日本たばこ産業",
+    "8058.T": "三菱商事", "9432.T": "NTT", "7203.T": "トヨタ自動車",
+    "4502.T": "武田薬品", "8725.T": "MS&AD", "8593.T": "三菱HCキャピタル",
+    "9433.T": "KDDI", "6702.T": "富士通", "4528.T": "小野薬品",
+    "5401.T": "日本製鉄", "1928.T": "積水ハウス",
+    "4928.T": "ノエビアホールディングス",
+    "CEPI": "REX クリプト・プレミアム・インカムETF",
+    "FEPI": "REX ファング&イノベーション・プレミアム・インカムETF",
+    "AIPI": "REX AI プレミアム・インカムETF",
+    "SPCX": "スペースX",
+    "TSYY": "グラナイトシェアーズ イールドブースト・テスラETF",
+}
 STOCK_DAY_THRESHOLD = 3.0    # % move in one day
-STOCK_WEEK_THRESHOLD = 5.0   # % move over 5 trading days
+STOCK_WEEK_THRESHOLD = 7.0   # % move over 5 trading days
 JMA_WARNING_URL = "https://www.jma.go.jp/bosai/warning/data/warning/110000.json"  # Saitama
 
 # 世界のベスト (Invesco World Best Equity Open, monthly, no hedge).
@@ -142,7 +158,8 @@ def check_stocks(state):
         if first:
             continue
         if abs(day) >= STOCK_DAY_THRESHOLD or abs(week) >= STOCK_WEEK_THRESHOLD:
-            notify(f"[株価] {name}（{sym}）が動きました。終値 {last:,.0f}円、"
+            unit = "円" if sym.endswith(".T") else "ドル"
+            notify(f"[株価] {name}（{sym}）が動きました。終値 {last:,.2f}{unit}、"
                    f"前日比 {day:+.1f}%、5日比 {week:+.1f}%。理由を調べてください。",
                    event_type="stock_move")
 
