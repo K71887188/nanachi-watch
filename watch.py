@@ -26,6 +26,7 @@ RELEASE_REPOS = [
     "adbar/trafilatura",              # Trafilatura
     "Aenvo/MuseLink",                 # MuseLink
     "mvanhorn/last30days-skill",      # last30days
+    "google/magika",                  # Magika
 ]
 # All individual holdings shared by ぴよ on 2026-12-21
 # (canonical list: ~/workspace/finance/holdings-2026-12-21.md on the VM).
